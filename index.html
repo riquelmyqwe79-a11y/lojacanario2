@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canarinho Store | A Paixão do Brasil em Suas Mãos</title>
+    <style>
+        /* --- CONFIGURAÇÕES GERAIS E CORES (VARIÁVEIS) --- */
+        :root {
+            --bg-principal: #060b0e;
+            --bg-cards: #0f171e;
+            --bg-header: #0a0f13;
+            --verde-canarinho: #5cb834;
+            --amarelo-canarinho: #e2d11c;
+            --texto-branco: #ffffff;
+            --texto-cinza: #8fa0a6;
+            --gradiente-botao: linear-gradient(90deg, #5cb834, #e2d11c);
+            --vermelho-badge: #d92121;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-principal);
+            color: var(--texto-branco);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background-color: var(--bg-header);
+            border-bottom: 1px solid #141f27;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 22px;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--amarelo-canarinho);
+        }
+
+        .logo-sub {
+            font-size: 10px;
+            color: var(--texto-cinza);
+            display: block;
+            margin-top: -4px;
+        }
+
+        .search-bar {
+            flex: 0 1 500px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            background-color: #141f27;
+            border: 1px solid #23323c;
+            padding: 10px 15px;
+            border-radius: 50px;
+            color: white;
+            font-size: 14px;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 20px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        /* --- NAV BAR --- */
+        nav {
+            display: flex;
+            gap: 25px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        nav a {
+            color: var(--texto-cinza);
+            transition: 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--amarelo-canarinho);
+        }
+
+        /* --- HERO BANNER --- */
+        .hero {
+            background: linear-gradient(180deg, rgba(6,11,14,0.4) 0%, rgba(6,11,14,0.95) 100%), url('albumcop2.png');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0 80px 0;
+            min-height: 550px;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .badge-tag {
+            background-color: rgba(226, 209, 28, 0.1);
+            border: 1px solid var(--amarelo-canarinho);
+            color: var(--amarelo-canarinho);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 54px;
+            line-height: 1.1;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--verde-canarinho);
+        }
+
+        .hero p {
+            color: var(--texto-cinza);
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 35px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .btn-principal {
+            background: var(--gradiente-botao);
+            color: #000;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 14px;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .btn-secundario {
+            border: 1px solid var(--amarelo-canarinho);
+            color: var(--amarelo-canarinho);
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .btn-terciario {
+            border: 1px solid #ffffff33;
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .hero-badges-footer {
+            display: flex;
+            gap: 30px;
+            color: var(--texto-cinza);
+            font-size: 13px;
+        }
+
+        /* --- SEÇÕES DE PRODUTOS --- */
+        section {
+            padding: 60px 0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 30px;
+        }
+
+        .section-title-tag {
+            color: var(--amarelo-canarinho);
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .section-header h2 {
+            font-size: 32px;
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        .section-header p {
+            color: var(--texto-cinza);
+            font-size: 14px;
+        }
+
+        .ver-tudo {
+            color: var(--amarelo-canarinho);
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        /* --- CARD DE PRODUTO --- */
+        .product-card {
+            background-color: var(--bg-cards);
+            border-radius: 16px;
+            padding: 20px;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-badges {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            display: flex;
+            justify-content: space-between;
+            z-index: 10;
+        }
+
+        .badge-status {
+            font-size: 10px;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 50px;
+            text-transform: uppercase;
+        }
+
+        .badge-status.lancamento { background-color: rgba(226, 209, 28, 0.2); color: var(--amarelo-canarinho); }
+        .badge-status.mais-vendido { background-color: rgba(92, 184, 52, 0.2); color: var(--verde-canarinho); }
+        .badge-status.promo { background-color: #263846; color: #79b0ff; }
+        .badge-status.historica { background-color: rgba(226, 209, 28, 0.2); color: var(--amarelo-canarinho); }
+
+        .badge-discount {
+            background-color: var(--vermelho-badge);
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 4px 8px;
+            border-radius: 50px;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 220px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .product-image img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+        .product-info h3 {
+            font-size: 14px;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 10px;
+            height: 34px;
+            overflow: hidden;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            color: var(--texto-cinza);
+            margin-bottom: 15px;
+        }
+
+        .rating span.star {
+            color: var(--amarelo-canarinho);
+        }
+
+        .price-box {
+            margin-bottom: 5px;
+        }
+
+        .old-price {
+            font-size: 12px;
+            color: var(--texto-cinza);
+            text-decoration: line-through;
+        }
+
+        .current-price {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--amarelo-canarinho);
+            margin: 2px 0;
+        }
+
+        .installments {
+            font-size: 11px;
+            color: var(--texto-cinza);
+        }
+
+        .btn-add-cart {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--verde-canarinho);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            border: none;
+        }
+
+        /* --- OBERTA RELÂMPAGO BANNER --- */
+        .oferta-relampago-container {
+            background-color: var(--bg-cards);
+            border-radius: 20px;
+            padding: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 0 25px rgba(226, 209, 28, 0.1);
+            border: 1px solid #23323c;
+        }
+
+        .oferta-texto h4 {
+            background-color: rgba(217, 33, 33, 0.15);
+            color: #ff5c5c;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            display: inline-block;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .oferta-texto h2 {
+            font-size: 38px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .oferta-texto h2 span {
+            color: var(--amarelo-canarinho);
+        }
+
+        .oferta-texto p {
+            color: var(--texto-cinza);
+        }
+
+        .oferta-right {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .countdown {
+            display: flex;
+            gap: 10px;
+        }
+
+        .countdown-item {
+            background-color: #060b0e;
+            border: 1px solid #23323c;
+            padding: 10px 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .countdown-num {
+            font-size: 22px;
+            font-weight: bold;
+            color: #fff;
+            display: block;
+        }
+
+        .countdown-label {
+            font-size: 9px;
+            color: var(--texto-cinza);
+            text-transform: uppercase;
+        }
+
+        /* --- TIMELINE BRASIL HEXA --- */
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+        }
+
+        .timeline-card {
+            background-color: var(--bg-cards);
+            border-radius: 12px;
+            padding: 25px 15px;
+            text-align: center;
+            border: 1px solid #192630;
+        }
+
+        .timeline-card .medal {
+            color: #ff9d26;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .timeline-card h3 {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--amarelo-canarinho);
+        }
+
+        .timeline-card p {
+            font-size: 13px;
+            color: #79b0ff;
+            margin: 5px 0 15px 0;
+        }
+
+        .timeline-card .trophy {
+            font-size: 16px;
+            color: var(--amarelo-canarinho);
+        }
+
+        /* --- DEPOIMENTOS --- */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .testimonial-card {
+            background-color: var(--bg-cards);
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid #192630;
+        }
+
+        .stars-review {
+            color: var(--amarelo-canarinho);
+            margin-bottom: 15px;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            font-size: 14px;
+            color: var(--texto-cinza);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-user h5 {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .testimonial-user span {
+            font-size: 11px;
+            color: var(--texto-cinza);
+        }
+
+        /* --- LARGE NEWSLETTER BANNER --- */
+        .newsletter-large {
+            background: linear-gradient(90deg, #5cb834 0%, #e2d11c 100%);
+            border-radius: 20px;
+            padding: 60px;
+            text-align: center;
+            color: #000;
+            margin-bottom: 40px;
+        }
+
+        .newsletter-large h2 {
+            font-size: 36px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .newsletter-large p {
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .newsletter-large form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: rgba(0,0,0,0.8);
+            padding: 6px;
+            border-radius: 50px;
+        }
+
+        .newsletter-large input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding-left: 20px;
+            color: white;
+            outline: none;
+        }
+
+        .newsletter-large button {
+            background-color: white;
+            color: black;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--bg-header);
+            padding: 60px 0 20px 0;
+            border-top: 1px solid #141f27;
+            font-size: 13px;
+            color: var(--texto-cinza);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 2fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col h4 {
+            color: white;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 20px;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-brand p {
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-circle {
+            width: 32px;
+            height: 32px;
+            background-color: #141f27;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .mini-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .mini-form input {
+            background-color: #141f27;
+            border: 1px solid #23323c;
+            padding: 10px;
+            border-radius: 6px;
+            color: white;
+            flex: 1;
+        }
+
+        .mini-form button {
+            background-color: var(--verde-canarinho);
+            color: black;
+            font-weight: bold;
+            border: none;
+            padding: 0 15px;
+            border-radius: 6px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #141f27;
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    ⚽ CANARINHO
+                    <span class="logo-sub">STORE • BRASIL</span>
+                </div>
+                <div class="search-bar">
+                    <input type="text" placeholder="Busque por camisas, álbuns, figurinhas...">
+                </div>
+                <div class="header-icons">
+                    <span>♡</span>
+                    <span>👤</span>
+                    <span>🛍️</span>
+                </div>
+            </div>
+<nav>
+    <a href="index.html" class="active">Início</a>
+    <a href="albuns.html/albuns.html">Álbuns</a>
+    <a href="figurinhas.html/figurinhas.html">Figurinhas</a>
+    <a href="bolas.html/bolas.html">Bolas</a>
+    <a href="camisetas.html/camisas.html">Camisas</a>
+    <a href="acessorios.html/acessorios.html">Acessórios</a>
+</nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="badge-tag">🏆 Coleção Copa 2026</span>
+                <h1>A Paixão do <span>Brasil</span><br>em suas mãos</h1>
+                <p>Camisas históricas, álbuns oficiais, figurinhas raras e acessórios premium para vestir a Seleção e colecionar a emoção de cada Copa.</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn-principal">Comprar Agora →</a>
+                    <a href="#" class="btn-secundario">Ver Álbuns</a>
+                    <a href="#" class="btn-terciario">Explorar Camisas</a>
+                </div>
+                <div class="hero-badges-footer">
+                    <span>🚚 Frete grátis +R$199</span>
+                    <span>🔒 Compra 100% segura</span>
+                    <span>⭐ +50 mil torcedores</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="section-title-tag">Em Destaque</span>
+                    <h2>Os Mais Desejados</h2>
+                    <p>Os produtos que estão movimentando a torcida</p>
+                </div>
+            </div>
+
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="card-badges">
+                        <span class="badge-status lancamento">Lançamento</span>
+                        <span class="badge-discount">-20%</span>
+                    </div>
+                    <div class="product-image">
+                        <div style="font-size: 70px;">📘</div> 
+                    </div>
+                    <div class="product-info">
+                        <h3>Álbum Copa Mundial 2026 Premium</h3>
+                        <div class="rating"><span class="star">★</span> 4.9 (412)</div>
+                        <div class="price-box">
+                            <div class="old-price">R$ 99,90</div>
+                            <div class="current-price">R$ 79,90</div>
+                            <div class="installments">ou 3x de R$ 26,63</div>
+                        </div>
+                    </div>
+                    <button class="btn-add-cart">🛒</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="card-badges">
+                        <span class="badge-status mais-vendido">Mais Vendido</span>
+                        <span class="badge-discount">-20%</span>
+                    </div>
+                    <div class="product-image">
+                        <div style="font-size: 70px;">📦</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Kit Álbum + 100 Figurinhas</h3>
+                        <div class="rating"><span class="star">★</span> 4.8 (533)</div>
+                        <div class="price-box">
+                            <div class="old-price">R$ 249,90</div>
+                            <div class="current-price">R$ 199,90</div>
+                            <div class="installments">ou 3x de R$ 66,63</div>
+                        </div>
+                    </div>
+                    <button class="btn-add-cart">🛒</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="card-badges">
+                        <span class="badge-status promo">Promo</span>
+                        <span class="badge-discount">-8%</span>
+                    </div>
+                    <div class="product-image">
+                        <div style="font-size: 70px;">✨</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Caixa Fechada 50 Envelopes</h3>
+                        <div class="rating"><span class="star">★</span> 4.9 (421)</div>
+                        <div class="price-box">
+                            <div class="old-price">R$ 379,90</div>
+                            <div class="current-price">R$ 349,90</div>
+                            <div class="installments">ou 3x de R$ 116,63</div>
+                        </div>
+                    </div>
+                    <button class="btn-add-cart">🛒</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="card-badges">
+                        <span class="badge-status historica">Histórica</span>
+                    </div>
+                    <div class="product-image">
+                        <div style="font-size: 70px;">👕</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Camisa Brasil 1958 Retrô</h3>
+                        <div class="rating"><span class="star">★</span> 4.9 (312)</div>
+                        <div class="price-box">
+                            <div class="current-price">R$ 299,90</div>
+                            <div class="installments">ou 3x de R$ 99,97</div>
+                        </div>
+                    </div>
+                    <button class="btn-add-cart">🛒</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="padding: 20px 0;">
+        <div class="container">
+            <div class="oferta-relampago-container">
+                <div class="oferta-texto">
+                    <h4>🔥 Oferta Relâmpago</h4>
+                    <h2>Até <span>40% OFF</span> em Álbuns</h2>
+                    <p>Garanta sua coleção completa antes que esgote!</p>
+                </div>
+                <div class="oferta-right">
+                    <div class="countdown">
+                        <div class="countdown-item"><span class="countdown-num">12</span><span class="countdown-label">Horas</span></div>
+                        <div class="countdown-item"><span class="countdown-num">30</span><span class="countdown-label">Min</span></div>
+                        <div class="countdown-item"><span class="countdown-num">41</span><span class="countdown-label">Sec</span></div>
+                    </div>
+                    <a href="#" class="btn-principal">Aproveitar</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="section-title-tag">Coleção</span>
+                    <h2>Álbuns da Copa</h2>
+                    <p>Reúna a história em cada página</p>
+                </div>
+                <a href="#" class="ver-tudo">Ver tudo →</a>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="card-badges"><span class="badge-status lancamento">Lançamento</span></div>
+                    <div class="product-image"><div style="font-size: 70px;">📘</div></div>
+                    <div class="product-info">
+                        <h3>Álbum Capa Mole Copa 2026</h3>
+                        <div class="rating"><span class="star">★</span> 4.8 (102)</div>
+                        <div class="price-box"><div class="current-price">R$ 79,90</div></div>
+                    </div>
+                    <button class="btn-add-cart">🛒</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="card-badges"><span class="badge-status historica">Edição Limitada</span></div>
+                    <div class="product-image"><div style="font-size: 70px;">🏆</div></div>
+                    <div class="product-info">
+                        <h3>Álbum Capa Dura Ouro Premium</h3>
+                        <div class="rating"><span class="star">★</span> 5.0 (188)</div>
+                        <div class="price-box"><div class="current-price">R$ 149,90</div></div>
+                    </div>
+                    <button class="btn-add-cart">🛒</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="card-badges"><span class="badge-status mais-vendido">Mais Vendido</span></div>
+                    <div class="product-image"><div style="font-size: 70px;">📦</div></div>
+                    <div class="product-info">
+                        <h3>Kit Álbum + 100 Figurinhas</h3>
+                        <div class="rating"><span class="star">★</span> 4.8 (533)</div>
+                        <div class="price-box"><div class="current-price">R$ 199,90</div></div>
+                    </div>
+                    <button class="btn-add-cart">🛒</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image"><div style="font-size: 70px;">📖</div></div>
+                    <div class="product-info">
+                        <h3>Álbum Retrô Copas Históricas</h3>
+                        <div class="rating"><span class="star">★</span> 4.7 (98)</div>
+                        <div class="price-box"><div class="current-price">R$ 119,90</div></div>
+                    </div>
+                    <button class="btn-add-cart">🛒</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="section-header" style="text-align: center; display: block; margin-bottom: 40px;">
+                <span class="section-title-tag">Brasil Hexa</span>
+                <h2>A Linha do Tempo</h2>
+            </div>
+            <div class="timeline-grid">
+                <div class="timeline-card">
+                    <div class="medal">🥇</div>
+                    <h3>1958</h3>
+                    <p>Suécia</p>
+                    <div class="trophy">🏆</div>
+                </div>
+                <div class="timeline-card">
+                    <div class="medal">🥇</div>
+                    <h3>1962</h3>
+                    <p>Chile</p>
+                    <div class="trophy">🏆</div>
+                </div>
+                <div class="timeline-card">
+                    <div class="medal">🥇</div>
+                    <h3>1970</h3>
+                    <p>México</p>
+                    <div class="trophy">🏆</div>
+                </div>
+                <div class="timeline-card">
+                    <div class="medal">🥇</div>
+                    <h3>1994</h3>
+                    <p>EUA</p>
+                    <div class="trophy">🏆</div>
+                </div>
+                <div class="timeline-card">
+                    <div class="medal">🥇</div>
+                    <h3>2002</h3>
+                    <p>Coreia/Japão</p>
+                    <div class="trophy">🏆</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="section-title-tag">Trocar e Colecionar</span>
+                    <h2>Figurinhas Raras</h2>
+                    <p>Holográficas, douradas e lendárias</p>
+                </div>
+                <a href="#" class="ver-tudo">Ver tudo →</a>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image"><div style="font-size: 70px;">✨</div></div>
+                    <div class="product-info">
+                        <h3>Pacote Unitário Figurinhas</h3>
+                        <div class="rating"><span class="star">★</span> 4.6 (2150)</div>
+                        <div class="price-box"><div class="current-price">R$ 6,90</div></div>
+                    </div>
+                    <button class="btn-add-cart">🛒</button>
+                </div>
+                <div class="product-card">
+                    <div class="card-badges"><span class="badge-status promo">Promo</span></div>
+                    <div class="product-image"><div style="font-size: 70px;">✨</div></div>
+                    <div class="product-info">
+                        <h3>Combo Especial 50 Envelopes</h3>
+                        <div class="rating"><span class="star">★</span> 4.9 (421)</div>
+                        <div class="price-box"><div class="current-price">R$ 349,90</div></div>
+                    </div>
+                    <button class="btn-add-cart">🛒</button>
+                </div>
+                <div class="product-card">
+                    <div class="card-badges"><span class="badge-status mais-vendido">Rara</span></div>
+                    <div class="product-image"><div style="font-size: 70px;">✨</div></div>
+                    <div class="product-info">
+                        <h3>Pack Legends Figurinhas Raras</h3>
+                        <div class="rating"><span class="star">★</span> 5.0 (331)</div>
+                        <div class="price-box"><div class="current-price">R$ 39,90</div></div>
+                    </div>
+                    <button class="btn-add-cart">🛒</button>
+                </div>
+                <div class="product-card">
+                    <div class="product-image"><div style="font-size: 70px;">✨</div></div>
+                    <div class="product-info">
+                        <h3>Kit 10 Envelopes Exclusivos</h3>
+                        <div class="rating"><span class="star">★</span> 4.8 (115)</div>
+                        <div class="price-box"><div class="current-price">R$ 69,90</div></div>
+                    </div>
+                    <button class="btn-add-cart">🛒</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="section-header" style="text-align: center; display: block; margin-bottom: 40px;">
+                <span class="section-title-tag">Torcida Feliz</span>
+                <h2>O que dizem os torcedores</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars-review">★★★★★</div>
+                    <p>"Camisa de 1958 chegou impecável. Parece original mesmo. Coleção respeitada!"</p>
+                    <div class="testimonial-user">
+                        <h5>Marcos R.</h5>
+                        <span>São Paulo, SP</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars-review">★★★★★</div>
+                    <p>"Comprei o álbum premium e algumas figurinhas raras. Embalagem caprichada e entrega rápida!"</p>
+                    <div class="testimonial-user">
+                        <h5>Juliana P.</h5>
+                        <span>Recife, PE</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars-review">★★★★★</div>
+                    <p>"Loja de torcedor pra torcedor. Atendimento nota 10 e produtos de qualidade."</p>
+                    <div class="testimonial-user">
+                        <h5>Carlos E.</h5>
+                        <span>Porto Alegre, RS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="padding: 20px 0;">
+        <div class="container">
+            <div class="newsletter-large">
+                <h2>Entre no Time</h2>
+                <p>Receba lançamentos, descontos exclusivos e o calendário da Seleção direto no seu e-mail.</p>
+                <form>
+                    <input type="email" placeholder="seu@email.com" required>
+                    <button type="submit">Quero Entrar</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-brand">
+                    <div class="logo" style="margin-bottom: 15px;">
+                        ⚽ CANARINHO
+                    </div>
+                    <p>A loja oficial da paixão verde-amarela. Camisas, Álbuns e a alma da Seleção em um só lugar.</p>
+                    <div class="social-icons">
+                        <div class="social-circle">f</div>
+                        <div class="social-circle">📸</div>
+                        <div class="social-circle">🐦</div>
+                        <div class="social-circle">💬</div>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Loja</h4>
+                    <ul>
+                        <li><a href="#">Catálogo</a></li>
+                        <li><a href="#">Favoritos</a></li>
+                        <li><a href="#">Rastrear pedido</a></li>
+                        <li><a href="#">Minha conta</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Ajuda</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Contato</a></li>
+                        <li><a href="#">Trocas e devoluções</a></li>
+                        <li><a href="#">Política de privacidade</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p style="margin-bottom: 15px;">Receba lançamentos exclusivos da Seleção em primeira mão.</p>
+                    <div class="mini-form">
+                        <input type="email" placeholder="seu@email.com">
+                        <button>OK</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Canarinho Store. Todos os direitos reservados. Site não-oficial, fictício para demonstração.</p>
+                <p>Pague com PIX - Cartão - Boleto</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
